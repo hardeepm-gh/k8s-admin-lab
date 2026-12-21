@@ -32,4 +32,28 @@ app.get('/db', async (req, res) => {
   }
 });
 
-app.listen(3000, () => console.log('listening on 3000'));
+const server = app.listen(3000, () => console.log('listening on 3000'));
+
+let shuttingDown = false;
+function shutdown(signal) {
+  if (shuttingDown) return;
+  shuttingDown = true;
+  console.log(signal + ' received, draining');
+  const force = setTimeout(() => {
+    console.error('drain timeout, exiting');
+    process.exit(1);
+  }, 20000);
+  force.unref();
+  server.close(async () => {
+    try {
+      await pool.end();
+    } catch (e) {
+      console.error(e.message);
+    }
+    console.log('shutdown complete');
+    process.exit(0);
+  });
+  server.closeIdleConnections();
+}
+process.on('SIGTERM', () => shutdown('SIGTERM'));
+process.on('SIGINT', () => shutdown('SIGINT'));
