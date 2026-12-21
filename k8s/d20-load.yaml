@@ -1,0 +1,19 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: load
+  namespace: d20
+spec:
+  terminationGracePeriodSeconds: 1
+  restartPolicy: Never
+  containers:
+  - name: c
+    image: busybox:1.36
+    command: ["sh", "-c"]
+    args:
+    - |
+      ok=0; fail=0
+      while true; do
+        if wget -q -O /dev/null -T 2 http://web/health; then ok=$((ok+1)); else fail=$((fail+1)); echo "$(date +%T) FAIL"; fi
+        if [ $(( (ok+fail) % 100 )) -eq 0 ]; then echo "$(date +%T) ok=$ok fail=$fail"; fi
+      done
