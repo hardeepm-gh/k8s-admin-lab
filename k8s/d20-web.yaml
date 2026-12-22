@@ -18,7 +18,7 @@ spec:
     spec:
       containers:
       - name: api
-        image: app:1
+        image: app:2
         imagePullPolicy: IfNotPresent
         ports: [{containerPort: 3000}]
         resources:
