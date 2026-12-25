@@ -30,33 +30,6 @@ spec:
           preStop:
             exec:
               command: ["sleep", "5"]
-        readinessProbe:
-          httpGet: {path: /health, port: 3000}
-          initialDelaySeconds: 1
-          periodSeconds: 2
-          failureThreshold: 2
-        lifecycle:
-          preStop:
-            exec:
-              command: ["sleep", "5"]
-        readinessProbe:
-          httpGet: {path: /health, port: 3000}
-          initialDelaySeconds: 1
-          periodSeconds: 2
-          failureThreshold: 2
-        lifecycle:
-          preStop:
-            exec:
-              command: ["sleep", "5"]
-        readinessProbe:
-          httpGet: {path: /health, port: 3000}
-          initialDelaySeconds: 1
-          periodSeconds: 2
-          failureThreshold: 2
-        lifecycle:
-          preStop:
-            exec:
-              command: ["sleep", "5"]
         resources:
           requests: {cpu: 50m, memory: 64Mi}
           limits: {memory: 128Mi}
